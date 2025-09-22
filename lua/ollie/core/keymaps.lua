@@ -36,3 +36,8 @@ keymap.set("n", "<leader>d", vim.diagnostic.open_float, { desc = "Show diagnosti
 keymap.set("n", "pd", vim.diagnostic.goto_prev, { desc = "Previous diagnostic" })
 keymap.set("n", "nd", vim.diagnostic.goto_next, { desc = "Next diagnostic" })
 
+-- Mac-style undo/redo
+keymap.set("n", "<D-z>", "u", { desc = "Undo (Cmd+Z)" })
+keymap.set("i", "<D-z>", "<C-o>u", { desc = "Undo in insert mode (Cmd+Z)" })
+keymap.set("n", "<D-S-z>", "<C-r>", { desc = "Redo (Cmd+Shift+Z)" })
+keymap.set("i", "<D-S-z>", "<C-o><C-r>", { desc = "Redo in insert mode (Cmd+Shift+Z)" })

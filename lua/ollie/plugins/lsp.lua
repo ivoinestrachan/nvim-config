@@ -1,6 +1,7 @@
 return {
   {
     "neovim/nvim-lspconfig",
+    version = "~2.0", 
     dependencies = {
       "williamboman/mason.nvim",
       "williamboman/mason-lspconfig.nvim"
@@ -14,13 +15,16 @@ return {
       mason_lspconfig.setup {
           ensure_installed = { "pyright" }
       }
-      require("lspconfig").pyright.setup {
+      
+      local lspconfig = require("lspconfig")
+      
+      lspconfig.pyright.setup {
           capabilities = capabilities,
       }
-      require("lspconfig").lua_ls.setup {
+      lspconfig.lua_ls.setup {
           capabilities = capabilities,
       }
-      -- require("lspconfig").rust_analyzer.setup {
+      -- lspconfig.rust_analyzer.setup {
       --     capabilities = capabilities,
       -- }
     end
