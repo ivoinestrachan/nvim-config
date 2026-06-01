@@ -117,11 +117,21 @@ return {
   },
   {
     "nxtdxve/cream.nvim",
-    enabled = theme == "cream",
+    enabled = false, -- Using custom cream colorscheme instead
     lazy = false,
     priority = 1000,
     opts = {},
     init = function()
+      vim.cmd "colorscheme cream"
+    end,
+  },
+  -- Custom cream colorscheme loader
+  {
+    dir = vim.fn.stdpath("config"),
+    enabled = theme == "cream",
+    lazy = false,
+    priority = 10000,
+    config = function()
       vim.cmd "colorscheme cream"
     end,
   },

@@ -1,2 +1,2 @@
-require("config")
-
+require("ollie.core")
+require("ollie.lazy")
